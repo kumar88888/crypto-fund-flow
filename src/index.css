@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+  margin: 0;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+.node {
+  transition: all 0.3s ease;
+}
+
+.node:hover .node-circle {
+  transform: scale(1.1);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.4));
+}
+
+.node:hover .node-text {
+  font-weight: bold;
+}
+
+.node-label {
+  font-size: 10px;
+  fill: #a0a0a0;
+}
+
+.transaction-label {
+  font-size: 10px;
+  fill: #52ffca;
+  text-anchor: middle;
+}
+
+.link {
+  stroke-width: 1.5px;
+  stroke-opacity: 0.8;
+}
+
+.arrowhead {
+  fill-opacity: 0.8;
+}
+
+.loader, .ai-loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+.ai-loader {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.copy-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 10000;
+  opacity: 0;
+  transform: translateX(100px) scale(0.9);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.copy-notification.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.copy-instruction {
+  font-size: 11px;
+  fill: #9ca3af;
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.node:hover .copy-instruction {
+  opacity: 1;
+}
+
+@keyframes pulse-success {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.copy-success {
+  animation: pulse-success 0.3s ease;
+}
