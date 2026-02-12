@@ -110,7 +110,7 @@ The **Crypto Fund Flow Visualizer** is a comprehensive React-based web applicati
 ### Method 1: Clone Repository
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/crypto-fund-flow-visualizer.git
+git clone https://github.com/kumar88888/crypto-fund-flow-visualizer.git
 
 # Navigate to project directory
 cd crypto-fund-flow-visualizer
